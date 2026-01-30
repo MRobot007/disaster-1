@@ -39,6 +39,12 @@ if (isset($_SESSION['user_id'])) {
                 </div>
             </div>
 
+            <div class="path-card" style="padding: 24px; background: #2c3e50; color: white; border-radius: 16px;">
+                <h3 style="margin-bottom: 8px;">Evacuator Teams</h3>
+                <p style="font-size: 13px; color: #bdc3c7; margin-bottom: 20px;">Field response teams: login to see your active assignments and mission details.</p>
+                <a href="/evacuator/login.php" class="btn-primary" style="background: #34495e; color: white; border: 1px solid #7f8c8d;">Team Login</a>
+            </div>
+
             <div class="path-card" style="padding: 24px; background: #1a1a1a; color: white; border-radius: 16px;">
                 <h3 style="margin-bottom: 8px;">Authority Dispatch</h3>
                 <p style="font-size: 13px; color: #aaa; margin-bottom: 20px;">Manage reporting queue, track incidents, and coordinate response teams.</p>

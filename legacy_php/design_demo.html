@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RescueRoute AI — Design System Demo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .demo-section {
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .demo-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+        .canvas {
+            background: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .admin-canvas {
+            max-width: 1000px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 1200px; padding-top: 60px;">
+        <h1 style="text-align: center; margin-bottom: 8px;">RescueRoute AI</h1>
+        <p class="subtitle" style="text-align: center; margin-bottom: 60px;">Design System: Constrained Clay</p>
+
+        <!-- Component Library -->
+        <div class="demo-section">
+            <h2 class="demo-title">Primary Components</h2>
+            <div class="grid">
+                <div>
+                    <p style="margin-bottom: 12px; font-weight: 600;">Primary CTA</p>
+                    <button class="btn-primary">Report Emergency</button>
+                    
+                    <p style="margin-top: 24px; margin-bottom: 12px; font-weight: 600;">Circular Icon Buttons</p>
+                    <div style="display: flex; gap: 16px;">
+                        <button class="icon-btn-circle"><i data-lucide="mic"></i></button>
+                        <button class="icon-btn-circle active"><i data-lucide="camera"></i></button>
+                    </div>
+                </div>
+                <div>
+                    <p style="margin-bottom: 12px; font-weight: 600;">Category Chips</p>
+                    <div class="chips-container">
+                        <div class="chip">Medical</div>
+                        <div class="chip selected">Trapped</div>
+                        <div class="chip">Fire</div>
+                        <div class="chip">Flood</div>
+                    </div>
+
+                    <p style="margin-top: 24px; margin-bottom: 12px; font-weight: 600;">Status Messages</p>
+                    <div class="message message-success">Emergency report sent successfully.</div>
+                    <div class="message message-error">Camera permission denied. Please enable in settings.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Report Page Preview -->
+        <div class="demo-section">
+            <h2 class="demo-title">Citizen Interface: Report Emergency</h2>
+            <div class="canvas">
+                <h1 class="title">What's the situation?</h1>
+                <p class="subtitle">Select the type of help you need immediately.</p>
+                
+                <div class="chips-container">
+                    <div class="chip">Medical</div>
+                    <div class="chip">Trapped</div>
+                    <div class="chip selected">Fire</div>
+                    <div class="chip">Flood</div>
+                    <div class="chip">Food & Water</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Describe the emergency (Voice or Type)</label>
+                    <div style="position: relative;">
+                        <textarea rows="4" placeholder="Briefly describe what's happening..."></textarea>
+                        <div style="position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px;">
+                            <button class="icon-btn-circle" style="width: 36px; height: 36px;"><i data-lucide="mic" size="18"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Capture Scene</label>
+                    <div style="background: #f0f0f0; height: 160px; border-radius: var(--radius-btn); display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border-color);">
+                        <button class="icon-btn-circle"><i data-lucide="camera"></i></button>
+                    </div>
+                </div>
+
+                <button class="btn-primary">Send Emergency Report</button>
+            </div>
+        </div>
+
+        <!-- Admin List Preview -->
+        <div class="demo-section">
+            <h2 class="demo-title">Admin Interface: Emergency List</h2>
+            <div class="canvas admin-canvas">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h2 style="margin: 0; font-size: 24px;">Active Emergencies</h2>
+                    <button class="btn-primary" style="width: auto; min-height: 44px; font-size: 14px; padding: 0 16px; background: #222;">
+                        <i data-lucide="zap" size="14" style="margin-right: 8px;"></i> Auto-Assign
+                    </button>
+                </div>
+
+                <div class="list-container">
+                    <div class="list-row">
+                        <div>
+                            <div style="font-weight: 600;">Fire Emergency</div>
+                            <div class="subtitle" style="margin: 0; font-size: 13px;">Reported 2 mins ago • 3 people affected</div>
+                        </div>
+                        <div class="severity-text severity-high">High Priority</div>
+                        <div style="color: var(--text-secondary); font-size: 14px;">Pending</div>
+                        <button class="chip" style="height: 32px; font-size: 12px;">Assign</button>
+                    </div>
+                    <div class="list-row">
+                        <div>
+                            <div style="font-weight: 600;">Medical Help</div>
+                            <div class="subtitle" style="margin: 0; font-size: 13px;">Reported 5 mins ago • 1 person affected</div>
+                        </div>
+                        <div class="severity-text severity-high">High Priority</div>
+                        <div style="color: #D97706; font-size: 14px; font-weight: 600;">In Progress</div>
+                        <div style="font-size: 13px; color: var(--text-secondary);">Team Alpha</div>
+                    </div>
+                    <div class="list-row">
+                        <div>
+                            <div style="font-weight: 600;">Food & Water Supply</div>
+                            <div class="subtitle" style="margin: 0; font-size: 13px;">Reported 15 mins ago • 12 people affected</div>
+                        </div>
+                        <div class="severity-text severity-low">Low Priority</div>
+                        <div style="color: #059669; font-size: 14px; font-weight: 600;">Resolved</div>
+                        <div style="font-size: 13px; color: var(--text-secondary);">Team Delta</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; padding: 40px 0; color: var(--text-secondary); font-size: 14px;">
+            &copy; 2026 RescueRoute AI. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

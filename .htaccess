@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteBase /disaster/
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule . /disaster/index.html [L]

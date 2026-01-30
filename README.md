@@ -1,38 +1,41 @@
-# RescueRoute AI — Emergency Response Platform (PHP Edition)
+# RescueRoute AI — Emergency Response Platform
 
-RescueRoute AI is a production-grade civic-tech system designed for rapid emergency reporting and authority dispatch management.
+RescueRoute AI is a tactile, civic-tech emergency response platform designed for high-stakes coordination during disasters.
 
 ## Tech Stack
-- **Backend**: Native PHP 8+
-- **Database**: SQLite (Production-ready for local/low-traffic civic nodes)
-- **Frontend**: Vanilla HTML5, CSS3, JavaScript (Inter Typography)
-- **Auth**: PHP Native Sessions with HTTP-only cookies
-
-## Features
-- **Public Reporting**: Citizens can sign up and report emergencies with location and voice transcription.
-- **Dispatch Portal**: Secure admin dashboard for authority responders to track and update emergency statuses.
-- **Microphone Integration**: Real-time voice transcription using the Web Speech API.
-- **Location Awareness**: Automatic coordinate capture via the Geolocation API.
-- **Multi-Level Security**: Password hashing, session protection, and prepared SQL statements.
+- **Backend:** PHP 8.x + MySQL (or SQLite for local development)
+- **Frontend:** Vanilla HTML/CSS/JS (Constrained Clay Design System)
+- **Design:** Inter typography, tactile surfaces, accessibility-first.
 
 ## Setup Instructions
 
-1. **Requirements**: PHP 8+ and SQLite extension enabled.
-2. **Database Initialization**:
-   The database is automatically initialized, but you can run the app directly. Default admin is `admin01` / `admin123`.
-3. **Run Server**:
-   Start the built-in PHP server in the project root:
-   ```bash
-   php -S localhost:8000
-   ```
+1. **XAMPP Environment:**
+   - Clone this repository into `C:\xampp\htdocs\disaster`.
+   - Ensure PHP and MySQL are running in XAMPP.
 
-## Directory Structure
-- `/user`: Citizen signup, login, and reporting pages.
-- `/admin`: Authority dispatch portal.
-- `/api`: Server-side JSON endpoints.
-- `/includes`: Database connection and authentication logic.
-- `/data`: Contains the SQLite database.
-- `/uploads`: Stores user-submitted photos.
+2. **Database Configuration:**
+   - Edit `includes/config.php` to set `DB_TYPE` to `mysql` or `sqlite`.
+   - If using MySQL, create a database named `disaster_db`.
+   - The tables will be automatically migrated on the first request via `includes/db.php`.
 
----
-Built by Antigravity for Advanced Agentic Coding.
+3. **Portals:**
+   - **Citizen:** `/user/report.php`
+   - **Admin:** `/admin/index.php` (Default: `admin01` / `admin123`)
+   - **Evacuator:** `/evacuator/index.php` (Default: `Team Alpha` / `team123`)
+
+## Key Features
+- **Idempotent Reporting:** Prevents duplicate emergency submissions.
+- **Voice-to-Text:** Live transcription for fast reporting.
+- **Direct Camera:** Native camera capture for situational awareness.
+- **Auto-Assignment:** Intelligent dispatch algorithm with DB transaction locking.
+- **Audit Logs:** Full traceability for critical actions.
+
+## Design System: Constrained Clay
+The UI follows a "Constrained Clay" aesthetic:
+- **BG:** `#FAFAF8`
+- **Primary:** `#9B1C1C` (Emergency Red)
+- **Radius:** 12px surfaces, 10px buttons, 8px chips.
+- **Shadows:** Soft outer drop + subtle inner emboss for tactile depth.
+
+## Health Check
+Monitor system status at `/api/health.php`.
