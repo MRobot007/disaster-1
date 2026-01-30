@@ -1,0 +1,231 @@
+:root {
+    /* Mobile-First Clay-morphism Design System */
+    
+    /* Colors */
+    --bg-color: #F4F4F2;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --emergency-red: #9B1C1C;
+    --clay-surface: #F4F4F2;
+    
+    /* Clay Shadows */
+    --clay-outer: 0 8px 16px rgba(0, 0, 0, 0.06);
+    --clay-inner: inset 0 2px 4px rgba(255, 255, 255, 0.6);
+    --clay-pressed: inset 0 2px 4px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(255, 255, 255, 0.8);
+    
+    /* Radii */
+    --radius-clay: 24px;
+    --radius-btn: 28px;
+    --radius-chip: 20px;
+    
+    /* Spacing */
+    --base-rhythm: 16px;
+    --container-padding: 24px;
+    --element-spacing: 24px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.4;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: var(--container-padding);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1, .title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: var(--element-spacing);
+}
+
+/* Primary Help Button */
+.btn-emergency {
+    width: 100%;
+    height: 64px;
+    background-color: var(--emergency-red);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius-btn);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(155, 28, 28, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    margin-bottom: var(--base-rhythm);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn-emergency:active {
+    transform: scale(0.98);
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.instruction-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: var(--element-spacing);
+}
+
+/* Secondary Actions (Clay Icons) */
+.action-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: var(--element-spacing);
+}
+
+.icon-btn-clay {
+    width: 56px;
+    height: 56px;
+    background-color: var(--clay-surface);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--clay-outer), var(--clay-inner);
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.icon-btn-clay:active, .icon-btn-clay.active {
+    box-shadow: var(--clay-pressed);
+    transform: translateY(1px);
+}
+
+/* Emergency Type Chips */
+.chips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: var(--element-spacing);
+}
+
+.chip-clay {
+    height: 52px;
+    background-color: var(--clay-surface);
+    border: none;
+    border-radius: var(--radius-chip);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    box-shadow: var(--clay-outer), var(--clay-inner);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chip-clay.selected {
+    box-shadow: var(--clay-pressed);
+    background-color: rgba(155, 28, 28, 0.04);
+    color: var(--emergency-red);
+}
+
+/* Form Inputs (Pressed look) */
+.input-clay {
+    width: 100%;
+    padding: 16px 20px;
+    background-color: var(--clay-surface);
+    border: none;
+    border-radius: var(--radius-clay);
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-primary);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+    margin-bottom: var(--base-rhythm);
+}
+
+.input-clay:focus {
+    outline: none;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Neutral Clay Buttons (Login/Admin) */
+.btn-clay-neutral {
+    width: 100%;
+    height: 56px;
+    background-color: var(--clay-surface);
+    border: none;
+    border-radius: var(--radius-btn);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-primary);
+    box-shadow: var(--clay-outer), var(--clay-inner);
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-clay-neutral:active {
+    box-shadow: var(--clay-pressed);
+    transform: translateY(1px);
+}
+
+/* Dashboard List (Clay Slabs) */
+.slab-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.slab {
+    padding: 20px;
+    background-color: var(--clay-surface);
+    border-radius: var(--radius-clay);
+    box-shadow: var(--clay-outer), var(--clay-inner);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.status-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Camera Preview Clay Style */
+.camera-preview-clay {
+    width: 100%;
+    height: 240px;
+    background-color: var(--clay-surface);
+    border-radius: var(--radius-clay);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: var(--base-rhythm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Utilities */
+.hidden { display: none; }

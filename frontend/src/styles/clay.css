@@ -1,0 +1,106 @@
+:root {
+  /* Colors */
+  --bg-color: #F4F4F2;
+  --text-primary: #222222;
+  --text-secondary: #666666;
+  --emergency-red: #9B1C1C;
+  --clay-surface: #F4F4F2;
+  --white-reflect: rgba(255, 255, 255, 0.6);
+  --shadow-color: rgba(0, 0, 0, 0.08);
+
+  /* Clay Shadows */
+  --clay-outer: 0 8px 16px var(--shadow-color);
+  --clay-inner: inset 0 2px 3px var(--white-reflect);
+  --clay-pressed: inset 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 2px var(--white-reflect);
+
+  /* Radii */
+  --radius-clay: 24px;
+  --radius-btn: 28px;
+  --radius-chip: 18px;
+
+  /* Typography */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 420px;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  padding-bottom: 40px;
+}
+
+.clay-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+}
+
+/* Base Clay Surface */
+.clay-surface {
+  background-color: var(--clay-surface);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--clay-outer), var(--clay-inner);
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.clay-surface.pressed {
+  box-shadow: var(--clay-pressed);
+  transform: scale(0.98);
+}
+
+/* Typography Helper Classes */
+.title-large {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.body-text {
+  font-size: 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  margin: 24px 0;
+  padding: 0 10px;
+}
+
+.clay-slab {
+  background-color: var(--clay-surface);
+  border-radius: var(--radius-clay);
+  box-shadow: var(--clay-outer), var(--clay-inner);
+  padding: 24px;
+  margin-bottom: 20px;
+  width: 100%;
+}
